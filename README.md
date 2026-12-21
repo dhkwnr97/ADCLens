@@ -1,5 +1,8 @@
 # ADCLens 0.2.0
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25470305.svg)](https://doi.org/10.5281/zenodo.25470305)
+[![ORCID](https://img.shields.io/badge/ORCID-0009--0000--6874--1575-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0000-6874-1575)
+
 **Review antibody–drug conjugate measurements on your own computer.** Start with an Excel workbook, check whether experiments are comparable and take an offline report back to your lab. Research use only. ADCLens does not estimate clinical benefit or recommend candidates.
 
 [Download for Windows and other desktops](https://github.com/dhkwnr97/ADCLens/archive/refs/tags/v0.2.0.zip) · [First workbook](docs/START.md) · [Codex and Claude Code](docs/ASSISTANTS.md) · [Release assets](https://github.com/dhkwnr97/ADCLens/releases/tag/v0.2.0)
@@ -121,6 +124,12 @@ The first command starts a long-lived stdio server for an MCP client. Use a dedi
 
 Local source-dependent tests skip when the corresponding data are absent. CI checks the package and synthetic examples. See [release verification](docs/RELEASE.md) for what was executed locally and which experiments remain outside this preview.
 
-## Proposed for 0.3.0
+## Citation and research archive
 
-Prioritize a signed Windows installer, clearer validation of spreadsheet units and experiment IDs, and a preregistered external study with independent sources. Compare numbering against established tools before adding a model dependency. Track missing visits and shared controls explicitly. These are proposals, not shipped features.
+ADCLens is developed by Gerard HAN ([ORCID](https://orcid.org/0009-0000-6874-1575)).
+
+When citing the research data provenance, evaluation splits and validation results associated with this release, please use the version-specific Zenodo dataset citation.
+
+> HAN, G. (2026). *ADCLens 0.2.0 research archive — data provenance, evaluation splits and validation results* (Version 0.2.0) [Dataset]. Zenodo. https://doi.org/10.5281/zenodo.25470305
+
+The [published archive](https://zenodo.org/records/25470305) contains the research documentation, split identifiers and evaluation summaries. The software is available from the [v0.2.0 release](https://github.com/dhkwnr97/ADCLens/releases/tag/v0.2.0). Machine-readable citation metadata are provided in [CITATION.cff](CITATION.cff).

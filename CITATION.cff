@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use ADCLens, please cite the software and its associated research archive using the metadata below."
+type: software
+title: "ADCLens"
+version: "0.2.0"
+date-released: 2026-12-21
+authors:
+  - family-names: "HAN"
+    given-names: "Gerard"
+    orcid: "https://orcid.org/0009-0000-6874-1575"
+repository-code: "https://github.com/dhkwnr97/ADCLens"
+url: "https://github.com/dhkwnr97/ADCLens/releases/tag/v0.2.0"
+license: MIT
+preferred-citation:
+  type: data
+  title: "ADCLens 0.2.0 research archive — data provenance, evaluation splits and validation results"
+  authors:
+    - family-names: "HAN"
+      given-names: "Gerard"
+      orcid: "https://orcid.org/0009-0000-6874-1575"
+  version: "0.2.0"
+  year: 2026
+  month: 12
+  publisher:
+    name: "Zenodo"
+  doi: "10.5281/zenodo.25470305"
+  url: "https://zenodo.org/records/25470305"
