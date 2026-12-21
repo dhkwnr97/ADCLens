@@ -2,6 +2,8 @@
 
 ADCLens runs on local copies. Keep third-party material outside Git. Public access does not establish rights to train, distribute, sublicense or use a dataset commercially. This preview provides code and aggregate diagnostics. No third-party model or raw study table ships in the distributions. Project code is licensed under MIT.
 
+See the [data guide](DATA_GUIDE.md) for repository paths and the [snapshot index](DATA_FILES.tsv) for SHA-256 checksums.
+
 ## Required inputs by task
 
 | Task | Source and expected local file | Evidence boundary |

@@ -7,6 +7,8 @@
 
 [Download for Windows and other desktops](https://github.com/dhkwnr97/ADCLens/archive/refs/tags/v0.2.0.zip) · [First workbook](docs/START.md) · [Codex and Claude Code](docs/ASSISTANTS.md) · [Release assets](https://github.com/dhkwnr97/ADCLens/releases/tag/v0.2.0)
 
+[Data guide and download locations](docs/DATA_GUIDE.md) · [Source checksums](docs/DATA_FILES.tsv)
+
 ## Your first five minutes
 
 1. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) once. On Windows 11, extract the ZIP and double-click **Start-ADCLens.cmd**. First launch downloads dependencies. On macOS or Linux, open a terminal in the extracted folder and run `uv run --locked adclens lab`.
