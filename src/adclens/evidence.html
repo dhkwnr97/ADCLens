@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADCLens · Evidence review</title>
+  {% include "labstyle.html" %}
+  <style>
+    .item {padding:16px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+    .item label {display:block;margin-bottom:8px}
+    select {font:inherit;padding:7px;background:white;color:inherit}
+    @media print {h1{font-size:24px}.item{padding:6px 0}.item label{margin:0}section{break-inside:auto}}
+  </style>
+</head>
+<body>
+<main>
+  <nav><a href="/">← Laboratory</a><small>Research use only</small></nav>
+  <h1>Same-antigen evidence review</h1>
+  <p>Use one review per comparison. Choose “Unknown” for missing information. These answers describe evidence coverage. They do not rank antibodies or establish safety.</p>
+  <section>
+    <form method="post" action="/evidence">
+    {% for key, question, status in records %}
+      <div class="item">
+      {% if review %}
+        <strong>{{status}}</strong> · {{question}}
+      {% else %}
+        <label for="{{key}}">{{question}}</label>
+        <select id="{{key}}" name="{{key}}">
+          <option value="unknown">Unknown</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      {% endif %}
+      </div>
+    {% endfor %}
+    {% if not review %}<button>Prepare printable review</button>{% endif %}
+    </form>
+  </section>
+  <section>
+    <h2>How to read the evidence</h2>
+    <p>Report gaps alongside each comparison. If assay conditions differ, describe each result separately. A missing result cannot establish a negative finding.</p>
+    <p>Acid-sensitive fluorescence can arise in several compartments. Colocalization with a lysosomal marker provides spatial evidence but cannot quantify delivery or release.</p>
+    <p>For size-exclusion chromatography, compare the same reported fraction before and after conjugation. An increase from 0.2% to 2.4% is a change of 2.2 percentage points. Aggregates and monomers may not account for every species.</p>
+    {% if review %}<p>Use your browser’s Print command to save a PDF. These entries are self-reported and are not stored by the application.</p>
+    <a href="/evidence">Start another review</a>{% endif %}
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# Run only synthetic, paired measurements through the local preview.
+rule all:
+    input: "validated.json"
+
+rule analyze:
+    output: "{kind}.parquet"
+    wildcard_constraints:
+        kind="potency|dar"
+    run:
+        from adclens.experiment import paired, read_sheet, template
+        from adclens.io import table
+        from pathlib import Path
+        kind=wildcards.kind
+        groups=paired(read_sheet(template(kind, True),kind),kind)
+        table(Path(output[0]),groups)
+
+rule check:
+    input: "potency.parquet", "dar.parquet"
+    output: "validated.json"
+    run:
+        import duckdb
+        import math
+        from pathlib import Path
+        from adclens.io import save, digest
+        metrics={}
+        with duckdb.connect() as db:
+            for path,expected in zip(input,[2.,.85],strict=True):
+                values=db.execute("SELECT n,ratio FROM read_parquet(?)",[str(path)]).fetchall()
+                if len(values)!=1 or values[0][0]!=3 or not math.isclose(values[0][1],expected,rel_tol=1e-12):
+                    raise ValueError("paired synthetic check failed")
+                metrics[Path(path).stem]=values[0][1]
+                metrics[str(path)]=digest(Path(path))
+        save(Path(output[0]),metrics)

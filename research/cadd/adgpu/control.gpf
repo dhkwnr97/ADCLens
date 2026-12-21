@@ -1,0 +1,17 @@
+npts 64 64 64
+gridfld receptor.maps.fld
+spacing 0.375
+receptor_types A C HD N NA OA SA
+ligand_types A C HD N NA OA
+receptor receptor.pdbqt
+gridcenter 117.023 125.314 118.124
+smooth 0.500
+map receptor.A.map
+map receptor.C.map
+map receptor.HD.map
+map receptor.N.map
+map receptor.NA.map
+map receptor.OA.map
+elecmap receptor.e.map
+dsolvmap receptor.d.map
+dielectric -0.1465

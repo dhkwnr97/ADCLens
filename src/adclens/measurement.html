@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADCLens · {{title}} report</title>
+  {% include "labstyle.html" %}
+</head>
+<body>
+<main>
+  {% set potency = kind == 'potency' %}
+  {% set unit = '×' if potency else '%' %}
+  <nav>
+    <b>ADC<span>Lens</span></b>
+    {% if download %}<a href="/">Analyze another file</a>{% endif %}
+    <small>For research use only · v{{version}}</small>
+  </nav>
+  <div class="row">
+    <h1>{{title}} report</h1>
+    {% if download %}<a class="btn" href="{{download}}">Download results (.zip)</a>{% endif %}
+  </div>
+  <p>{{groups|length}} {{'comparison' if groups|length == 1 else 'comparisons'}} ·
+    {{'Test concentration ÷ control concentration' if potency else 'Measured DAR ÷ initial DAR × 100'}}
+  </p>
+  {% if demo %}<aside>This example uses synthetic data for demonstration only.</aside>{% endif %}
+  {% for g in groups %}
+  <section>
+    <small>{{g.study}} · {{g.protocol}}</small>
+    <h2>{{g.sample}} · {{g.endpoint}}</h2>
+    <p class="context">{{g.matrix}} · {% if potency %}{{'%g'|format(g.hours)}} h · {% endif %}{{g.control_id}} → {{g.test_id}} · {{g.n}} independent {{'experiment' if g.n == 1 else 'experiments'}}</p>
+    <div class="row metric">
+      <div>
+        <small>{{'Geometric mean of concentration ratios' if potency else 'Arithmetic mean of DAR retention percentages'}}</small>
+        <span class="num">{{show(g.ratio,kind)}}{{unit}}</span>
+      </div>
+      <div>
+        {% if potency %}
+        <small>95% confidence interval</small>
+        <span>{% if g.low is not none %}{{show(g.low,kind)}}× – {{show(g.high,kind)}}×{% else %}Not estimated{% endif %}</span>
+        {% else %}
+        <small>Observed range</small>
+        <span>{{show(g.minimum,kind)}}% – {{show(g.maximum,kind)}}%</span>
+        {% endif %}
+      </div>
+    </div>
+    {% if groups|length <= 50 %}
+    {% set chart=plot(g,kind) %}
+    <figure>
+      <figcaption>
+        {{'Concentration ratio by experiment · Log scale' if potency else 'DAR retention by experiment · Linear scale'}}
+        <small>Each dot represents one experiment. Dots can overlap. The green bar marks the mean and the dashed line marks {{'1×' if potency else '100%'}}.</small>
+      </figcaption>
+      <div class="axis" aria-hidden="true">
+        <span class="baseline" style="left:{{chart.baseline}}%"></span>
+        <span class="estimate" style="left:{{chart.estimate}}%"></span>
+        {% for name,x in chart.points %}<span title="{{name}}" class="observation" style="left:{{x}}%"></span>{% endfor %}
+      </div>
+      <div class="row">
+        <small>{{'%.4g'|format(chart.left)~'×' if potency else '0%'}}</small>
+        <small>{{'%.4g'|format(chart.right)~'×' if potency else '%.4g'|format(chart.right*100)~'%'}}</small>
+      </div>
+    </figure>
+    {% endif %}
+    {% if potency %}
+    <p>
+      On average, the {{g.endpoint}} in the test group was {{'approximately the same as' if near(g.ratio,1,rel_tol=1e-12) else 'higher than' if g.ratio>1 else 'lower than'}} the {{g.endpoint}} in the control group.
+      {% if g.direction=='uncertain' %}
+      The confidence interval includes 1×, so the direction of the difference remains uncertain.
+      {% elif g.direction=='descriptive' %}
+      These results are descriptive. {% if g.n < 3 %}ADCLens requires at least three independent experiments to estimate a confidence interval.{% else %}The ratios are identical within numerical tolerance, so ADCLens omits the confidence interval.{% endif %}
+      {% else %}
+      The confidence interval for this comparison excludes 1×. Assess the biological importance of the difference separately.
+      {% endif %}
+      {% if g.endpoint=='EC50' %}
+      Interpret the EC50 in the context of the response measured.
+      {% else %}
+      A higher {{g.endpoint}} means that a higher concentration is required to reach the same level of inhibition.
+      {% endif %}
+    </p>
+    {% else %}
+    <p>
+      {% if g.maximum>1 %}
+      At least one measured DAR exceeds its initial value. Check measurement variability, sample IDs and assay conditions.
+      {% else %}
+      Retention shows how much of the initial average drug load per antibody remains in this matrix at the measured time.
+      {% endif %}
+      DAR retention alone cannot establish the free drug concentration or potency.
+    </p>
+    {% endif %}
+    <details open>
+      <summary>Paired measurements and Excel row numbers</summary>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Row</th><th>Experiment ID</th>
+              <th>{{'Control (nM)' if potency else 'Initial DAR'}}</th>
+              <th>{{'Test (nM)' if potency else 'Measured DAR'}}</th>
+              <th>{{'Concentration ratio' if potency else 'Retention'}}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for p in g.pairs %}
+            <tr>
+              <td>{{p.row}}</td><td>{{p.experiment}}</td>
+              <td>{{'%.6g'|format(p.control)}}</td><td>{{'%.6g'|format(p.test)}}</td>
+              <td>{{show(p.ratio,kind)}}{{unit}}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+  {% endfor %}
+  <aside>
+    {% if potency %}
+    The t interval assumes that the logarithms of the paired concentration ratios are independent and normally distributed across experiments. Each interval applies to one comparison, with no adjustment for multiple comparisons. Cell assay differences alone cannot establish a transporter mechanism or predict clinical response.
+    {% else %}
+    Each experiment carries equal weight. The range spans the lowest and highest observed retention values. It does not quantify measurement error or provide a confidence interval.
+    {% endif %}
+  </aside>
+  <footer>
+    Input workbook SHA-256 · {{sha256}}
+    {% if download %}<br>Downloads are available in this browser for up to 30 minutes. The server keeps only the eight most recent results and clears them when it stops.{% endif %}
+  </footer>
+</main>
+</body>
+</html>

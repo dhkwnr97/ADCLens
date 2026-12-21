@@ -1,0 +1,4 @@
+record_id	ab_id	antigen_id	linker_smiles	payload_smiles	dar_raw	vh	vl
+DEMO-01	Pair-A	Target-X	CCO	CC(=O)O	2	ACDEFGHIKLMNPQ	VWYTSRQPNMLK
+DEMO-02	Pair-B	Target-Y	OCCO	C[C@H](O)F	2-4	LMNPQRSTVWYACDE	MNPQRSTVWYAC
+DEMO-03	Pair-A	Target-X	CCO	CC(O)F	3.5	ACDEFGHIKLMNPQ	VWYTSRQPNMLK

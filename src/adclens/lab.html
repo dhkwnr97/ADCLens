@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADCLens · Experiment analysis</title>
+  <script src="/workbook.js" defer></script>
+  {% include "labstyle.html" %}
+</head>
+<body>
+<main>
+  <nav><b>ADC<span>Lens</span></b><small>Runs locally · For research use only · v0.2.0</small></nav>
+  {% if lengths %}
+  <h1>Antibody sequence review</h1>
+  <section>
+    <h2>Check the input</h2>
+    {% for name, size in lengths.items() %}<p>{{ name }} · {{ size }} residues</p>{% endfor %}
+    {% if identical %}<aside class="warn">VH and VL are identical. Check for a copy and paste error before proceeding.</aside>{% endif %}
+    <p>The letters passed the alphabet check. Confirm the chain assignments, variable domain boundaries and pairing against the original clone record. DNA can also pass this check.</p>
+  </section>
+  <section>
+    <h2>What evidence would help next?</h2>
+    {% if "Antigen" in lengths %}
+    <p>Confirm the antigen isoform and the construct boundaries used in your assay. A sequence pair alone cannot establish binding or identify the epitope.</p>
+    {% else %}
+    <p>Record the antigen and construct when available. The antibody sequences alone cannot identify a target or establish specificity.</p>
+    {% endif %}
+    <p>Use a measured complex or epitope map to examine contacts. Keep predicted contacts separate. Record expression and aggregation measurements to assess developability.</p>
+    <p>For an ADC, assess internalization and lysosomal delivery separately. A contact map cannot establish either outcome or a therapeutic index.</p>
+  </section>
+  <p>Use your browser’s Print command to save this page as a PDF. Raw sequences are omitted.</p>
+  <a href="/">Return to the laboratory</a>
+  {% else %}
+  {% if error %}<aside class="warn" role="alert">{{error}}</aside>{% endif %}
+  <h1>What would you like to compare?</h1>
+  <p>Paste your measurements into a blank Excel template. The report shows each pair of measurements and explains how to interpret the results.</p>
+  <div class="grid">
+    {% for k,title in kinds.items() %}
+    <section>
+      <small>{{'01  /  CELL ASSAY' if k=='potency' else '02  /  DAR RETENTION'}}</small>
+      <h2>{{title}}</h2>
+      {% if k=='potency' %}
+      <p>Compare IC50, GI50 or EC50 values for the same drug in test and control cells. The report gives the ratio of test to control concentrations.</p>
+      {% else %}
+      <p>Compare the drug-to-antibody ratio (DAR) at a later time with the initial DAR for the same sample. The report shows the percentage retained.</p>
+      {% endif %}
+      <div class="links">
+        <a href="/template/{{k}}">Blank template ↓</a>
+        <a href="/template/{{k}}?demo=1">Example workbook ↓</a>
+      </div>
+      <form action="/review/{{k}}" method="post" enctype="multipart/form-data">
+        <label for="f{{k}}">{{title}} workbook (.xlsx)</label>
+        <div class="picker">
+          <input type="file" id="f{{k}}" name="file" accept=".xlsx" required aria-describedby="name-{{k}}">
+          <span aria-hidden="true">Choose workbook</span>
+          <output id="name-{{k}}" for="f{{k}}">No file selected</output>
+        </div>
+        <button>Generate report</button>
+      </form>
+      <form action="/review/{{k}}" method="post">
+        <button name="demo" value="1" class="link">Preview with synthetic data →</button>
+      </form>
+    </section>
+    {% endfor %}
+  </div>
+  <section>
+    <strong>Use one row per independent experiment.</strong>
+    <p>Summarize replicate wells first. For cell assays, fit the concentration–response curves before entering the results. ADCLens flags rows with duplicate experiment IDs or unrecognized units.</p>
+  </section>
+  <footer>Your workbook stays on this computer. The limits are 4 MB and 5,000 data rows. Download the ZIP file from the report to keep your results.</footer>
+  <section>
+    <h2>Comparing antibodies against the same antigen?</h2>
+    <p>Check whether the measurements are comparable and identify missing evidence before interpreting differences.</p>
+    <a href="/evidence">Open the evidence checklist →</a>
+  </section>
+  <section id="antibody">
+    <small>03  /  ANTIBODY</small>
+    <h2>Check a VH/VL pair</h2>
+    <p>Paste one protein sequence per field. Omit FASTA headers, gaps and ambiguous residues. Spaces and line breaks are ignored. This checks the input and explains what evidence to collect next.</p>
+    <form method="post" action="/antibody" autocomplete="off">
+      {% for field, label in [('vh','Heavy chain variable domain (VH)'), ('vl','Light chain variable domain (VL)'), ('antigen','Antigen sequence (optional)')] %}
+      <label for="{{field}}">{{label}}</label>
+      <textarea style="width:100%;box-sizing:border-box" id="{{field}}" name="{{field}}" rows="3" spellcheck="false"></textarea>
+      {% endfor %}
+      <button>Review sequences</button>
+    </form>
+  </section>
+  {% endif %}
+</main>
+</body>
+</html>

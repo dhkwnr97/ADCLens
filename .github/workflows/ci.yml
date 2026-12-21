@@ -1,0 +1,25 @@
+name: CPU preview checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked --extra mcp
+      - run: uv run --no-sync ruff check src tests
+      - run: uv run --no-sync ruff format --check src tests
+      - run: uv run --no-sync pytest -q
+      - run: uv build
+      - run: uv run --isolated --no-project --with ./dist/adclens-0.2.0-py3-none-any.whl adclens analyze --input examples/candidates.tsv --out reports/smoke

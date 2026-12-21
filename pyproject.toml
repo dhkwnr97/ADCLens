@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "adclens"
+version = "0.2.0"
+license = "MIT"
+license-files = ["LICENSE"]
+description = "Reproducible evidence audits for antibody-drug conjugate research"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "biopython>=1.85,<2",
+  "duckdb>=1.3,<2",
+  "flask>=3.1,<4",
+  "jinja2>=3.1.6,<4",
+  "numpy>=2,<3",
+  "openpyxl>=3.1.5,<4",
+  "pyarrow>=19,<26",
+  "pypdf>=6,<8",
+  "rapidfuzz>=3.10,<4",
+  "rdkit>=2025.3",
+  "scikit-learn>=1.6,<2",
+  "scipy>=1.14,<2",
+  "threadpoolctl>=3.5",
+  "waitress>=3.0.2,<4",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.12,<2"]
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.12",
+]
+
+[project.scripts]
+adclens = "adclens.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/adclens"]
+
+[tool.hatch.build.targets.sdist]
+exclude = ["/docs/private/**", "/docs/v0.1.0/**", "/docs/v0.2.0/**"]
+include = [
+  "/tools", "/.agents/skills", "/.claude/skills", "/src", "/examples", "/tests", "/README.md", "/CHANGELOG.md", "/docs/*.md",
+  "/Start-ADCLens.cmd", "/pyproject.toml", "/uv.lock", "/infra", "/workflow",
+  "/research/esm/*.py", "/research/esm/README.md", "/research/esm/two_gpu.sh", "/research/cadd/*.py",
+  "/research/cadd/README.md", "/research/cadd/adgpu", "/research/cadd/diffdock",
+  "/research/validation/*.py", "/research/validation/README.md",
+]
+
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]

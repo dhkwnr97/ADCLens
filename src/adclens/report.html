@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>ADCLens · {{ title }}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f6;color:#122b36;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1140px;margin:auto;padding:34px 4%}header{border-bottom:1px solid #c7d5d8;display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:16px}
+header b{font-size:22px;letter-spacing:-.7px}header span,small{font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:#48606a}
+h1{font:normal clamp(30px,4vw,48px)/1.17 Georgia,serif;letter-spacing:-1px;margin:36px 0 10px}p{max-width:80ch;color:#39535e;margin:8px 0 26px}
+h2{font-size:18px;margin:30px 0 10px}section{background:white;overflow:auto;border:1px solid #d6e1e3;border-radius:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:14px}article{background:#103942;color:#fff;border-radius:8px;padding:18px}
+article strong{display:block;font:500 28px/1.25 system-ui;font-variant-numeric:tabular-nums}article span{color:#b1d9d6;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #e5ebec;padding:11px 15px}
+th{background:#e5eeef;white-space:nowrap}tbody tr:hover{background:#f2faf7}td:first-child{font-weight:600}aside{border-left:4px solid #ba7624;background:#fff5e3;padding:14px 18px;margin:24px 0;color:#76410f}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid #c7d5d8;color:#516871;font-size:13px}a{color:#006c68}
+@media print{body{background:white}main{padding:0}section{overflow:visible}article{color:#103942}article span{color:#345}}
+</style></head>
+<body><main><header><b>ADCLens</b><span>v{{ version }} · Research use only</span></header>
+<h1>{{ title }}</h1><p>{{ intro }}</p>
+<div class="stats">{% for name,value in stats.items() %}<article><strong>{{ value }}</strong><span>{{ name }}</span></article>{% endfor %}</div>
+<aside>{{ note }}</aside>
+{% for label,rows in sections %}{% if rows %}<h2>{{ label }}</h2><section><table>
+<thead><tr>{% for col in rows[0] %}<th scope="col">{{ col }}</th>{% endfor %}</tr></thead>
+<tbody>{% for row in rows %}<tr>{% for v in row.values() %}<td>{{ v if v is not none else '—' }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table></section>{% endif %}{% endfor %}
+<footer>Generated locally · <a href="report.json">Report JSON</a> · <a href="run_manifest.json">Provenance</a> · No clinical recommendations</footer></main></body></html>
