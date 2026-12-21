@@ -41,6 +41,21 @@ All entries below are relative to `data/external/validation/v030_audit/`. They d
 | `incoming/pmc_xml/` | [PubMed Central](https://pmc.ncbi.nlm.nih.gov/), 17 articles indexed by PMCID | Read XML before using merged table headers. PMC6698837 overlaps R198. PMC6999835 Table 1 contains summaries. |
 | `acquisition/` | Local acquisition package and original manifest | Archival receipt. The sibling staging directory is unnecessary. The ZIP and extracted copies describe the same sources. |
 
+### Finding the 47 three-arm comparisons
+
+Filter [COMPARISONS.tsv](COMPARISONS.tsv) to `status=candidate`. Keep the 17 review rows for traceability. All 64 combinations come from [one study](https://doi.org/10.1038/s41467-026-68605-y), separate from the 414 benchmark records. This index contains no response values.
+
+1. Save the [Source Data workbook](https://static-content.springer.com/esm/art%3A10.1038%2Fs41467-026-68605-y/MediaObjects/41467_2026_68605_MOESM4_ESM.xlsx) at `data/external/validation/v030_audit/source/41467_2026_68605_MOESM4_ESM.xlsx`. Verify its digest in DATA_FILES.tsv.
+2. Open the indicated sheet. target_cells, iso_cells and free_cells list Excel A1 addresses for targeted ADC, isotype ADC and free drug. NA means no extracted observations. Read each arm's dose and replicate headers separately. Never align free drug by row position.
+3. For example, S8-01 on SI Figure 8a links N87 to tras-9-ON013100, iso-9-ON013100 and ON013100. S8 IDs are snapshot-specific. Require 18 numeric cells per arm and nine distinct doses common to the ADC arms within the sheet and cell line. Flag any ordered dose, replicate label and response sequence repeated across extracted curves.
+
+| SI Figure | 8a | 8b | 8c | 8d | 8e | 8f | 8g | 8h | Total |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Candidate | 8 | 7 | 6 | 5 | 5 | 7 | 3 | 6 | 47 |
+| Review | 0 | 1 | 2 | 3 | 3 | 1 | 5 | 2 | 17 |
+
+Eight rows have repeated_curve. Nine have free_count (fewer than 18 extracted free-drug values), including S8-56 with adc_coverage (17 targeted values). Missing entries may reflect extraction gaps. Check shared controls, exposure, dose units, normalization and conjugate comparability before interpreting differences. Completeness alone cannot establish target dependence or biological independence.
+
 ### Local audit outputs
 
 The local files described here are excluded from the public source distribution. The published index lets readers verify inputs without the private acquisition ZIP.
